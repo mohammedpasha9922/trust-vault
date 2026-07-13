@@ -63,6 +63,7 @@
 
 **When**: Before planning or writing any code.
 **Trigger**: Any new task, feature, bug fix, or refactor.
+**See**: `.cline/workflows/01-research-before-code.md` (maps this hook to the full research workflow)
 
 ```markdown
 ## 🔍 PRE-RESEARCH HOOK CHECKLIST

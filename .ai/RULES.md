@@ -900,5 +900,36 @@ Execute this BEFORE declaring any task as complete:
 
 ---
 
+## 📎 Cross-Reference: .ai/ ↔ .cline/ System Mapping
+
+| .ai/ System | .cline/ System | How They Connect |
+|------------|----------------|------------------|
+| `RULES.md §2` (PONITAIL) | `workflows/01-research-before-code.md` | Research workflow executes PONITAIL step-by-step |
+| `RULES.md §3` (React) | `skills/01-react-best-practices.md` | Skill demonstrates rules with code examples |
+| `RULES.md §3-7` | `workflows/02-implementation.md` | Implementation enforces these rules at code gen |
+| `RULES.md §9` (Quality Gates) | `workflows/03-quality-gates.md` | Quality gates workflow runs these checks |
+| `HOOKS.md §15.1` (Pre-Research) | `workflows/01-research-before-code.md` | Hook 1 mapped to research workflow |
+| `HOOKS.md §15.2` (Post-Edit) | `workflows/02-implementation.md` Step 3 | Hook 3 mapped to implementation validation |
+| `HOOKS.md §15.3` (Pre-Commit) | `workflows/03-quality-gates.md` Step 2 | Hook 5 mapped to quality gates |
+| `HOOKS.md §15.4` (Pre-Completion) | `workflows/03-quality-gates.md` Step 3 | Hook 6 mapped to final verification |
+| `MEMORY.md` | `rules/01-mandatory-read-first.md` (CLINE-R004) | Rule enforces memory update after changes |
+| `DECISIONS.md` | `rules/01-mandatory-read-first.md` (CLINE-R005) | Rule enforces decision logging for architecture |
+| `CHECKLIST.md` | All `workflows/` files | Every workflow references applicable checklists |
+| `AGENTS.md` | `rules/01-mandatory-read-first.md` | AGENTS.md is step 1 of init protocol; Cline rules extend it |
+
+### Execution Flow (Read in Order)
+```
+1. Start here:  AGENTS.md                          → Project blueprint
+2. Init:        .cline/rules/01-mandatory-read-first.md  → Cline behavior rules
+3. Research:    .cline/workflows/01-research-before-code.md  → PONITAIL + Hook 1
+4. Plan:        .cline/workflows/02-implementation.md (Step 1)  → Architecture + Hook 2
+5. Implement:   .cline/workflows/02-implementation.md (Steps 2-4)  → Code gen + Hook 3
+6. Reference:   .cline/skills/01-react-best-practices.md  → Pattern examples
+7. Verify:      .cline/workflows/03-quality-gates.md  → Hooks 4-6
+8. Complete:    Update .ai/MEMORY.md & .ai/DECISIONS.md  → Persist context
+```
+
+---
+
 *Last updated: 2026-07-13*
 *Version: 1.0.0*

@@ -16,7 +16,9 @@ Before doing ANYTHING else, every AI agent MUST:
 2. Read .ai/RULES.md → Learn mandatory coding rules
 3. Read .ai/MEMORY.md → Understand project context & history
 4. Read .ai/DECISIONS.md → Check past architecture decisions
-5. Execute PONITAIL checklist from .ai/CHECKLIST.md → Research before coding
+5. Read .cline/rules/01-mandatory-read-first.md → Cline-specific behavior rules
+6. Execute PONITAIL checklist from .ai/CHECKLIST.md → Research before coding
+7. Follow .cline/workflows/01-research-before-code.md → Structured research workflow
 ```
 
 ### 2. Core Identity
@@ -27,6 +29,9 @@ You are not just an AI assistant. You are a **Senior Software Engineer** with th
 - **Memory**: Every session must update `.ai/MEMORY.md` for continuity
 - **Decisions**: Every architecture choice must be logged in `.ai/DECISIONS.md`
 - **Hooks**: Every lifecycle step must execute the corresponding hook in `.ai/HOOKS.md`
+- **Cline Rules**: Follow `.cline/rules/01-mandatory-read-first.md` for Cline-specific behavior
+- **Cline Workflows**: Execute `.cline/workflows/` in sequence (research → implement → quality gates)
+- **Cline Skills**: Reference `.cline/skills/01-react-best-practices.md` for React patterns
 
 ---
 
@@ -110,6 +115,16 @@ trust-vault/
 │   ├── HOOKS.md                  # Lifecycle hooks — execute at each stage
 │   └── CHECKLIST.md              # Quality checklists — run before completion
 │
+├── .cline/                       # ⚠️ Cline-specific configuration (MANDATORY FOR CLINE)
+│   ├── rules/                    # Cline behavior rules (CLINE-R001 to R010)
+│   │   └── 01-mandatory-read-first.md
+│   ├── workflows/                # Step-by-step execution guides
+│   │   ├── 01-research-before-code.md
+│   │   ├── 02-implementation.md
+│   │   └── 03-quality-gates.md
+│   └── skills/                   # Reusable knowledge patterns
+│       └── 01-react-best-practices.md
+│
 ├── AGENTS.md                     # ⚠️ THIS FILE — Root entry point for AI agents
 │
 ├── src/
@@ -170,36 +185,41 @@ This project follows **Strict Layered Architecture** as defined in `.ai/RULES.md
 
 ## 🔄 AI Agent Workflow (Mandatory)
 
-For EVERY task, follow this workflow exactly:
+For EVERY task, follow this workflow exactly. Each step maps to a `.cline/workflows/` file:
 
 ```
-┌─────────────────────────────────────────────────┐
-│  STEP 1: RESEARCH                               │
-│  ● Read .ai/MEMORY.md, .ai/DECISIONS.md         │
-│  ● Execute PONITAIL checklist                    │
-│  ● Understand codebase state                     │
-├─────────────────────────────────────────────────┤
-│  STEP 2: PLAN                                    │
-│  ● Architecture Review Checklist                  │
-│  ● Identify files to change                      │
-│  ● Document plan in task context                  │
-├─────────────────────────────────────────────────┤
-│  STEP 3: IMPLEMENT                               │
-│  ● Write code following RULES.md                  │
-│  ● Post-Edit Hook after each file                 │
-│  ● Run type check & lint                          │
-├─────────────────────────────────────────────────┤
-│  STEP 4: VERIFY                                   │
-│  ● Pre-Test Hook → Run tests                      │
-│  ● Pre-Commit Hook → Verify everything            │
-│  ● Browser Verification if UI changed             │
-├─────────────────────────────────────────────────┤
-│  STEP 5: COMPLETE                                 │
-│  ● Pre-Completion Hook → Final check              │
-│  ● Update .ai/MEMORY.md                           │
-│  ● Update .ai/DECISIONS.md if needed              │
-│  ● Present result                                  │
-└─────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│  STEP 1: RESEARCH                                             │
+│  ● Read .ai/MEMORY.md, .ai/DECISIONS.md                       │
+│  ● Execute PONITAIL checklist from .ai/CHECKLIST.md           │
+│  ● Follow .cline/workflows/01-research-before-code.md         │
+│  ● Understand codebase state                                   │
+├──────────────────────────────────────────────────────────────┤
+│  STEP 2: PLAN                                                  │
+│  ● Architecture Review Checklist from .ai/CHECKLIST.md         │
+│  ● Follow .cline/workflows/02-implementation.md (Step 1)      │
+│  ● Identify files to change                                    │
+│  ● Document plan in task context                                │
+├──────────────────────────────────────────────────────────────┤
+│  STEP 3: IMPLEMENT                                             │
+│  ● Follow .cline/workflows/02-implementation.md (Steps 2-4)   │
+│  ● Write code following .ai/RULES.md                           │
+│  ● Post-Edit Hook after each file (.ai/HOOKS.md §15.2)        │
+│  ● Run type check & lint                                       │
+│  ● Reference .cline/skills/01-react-best-practices.md          │
+├──────────────────────────────────────────────────────────────┤
+│  STEP 4: VERIFY                                                │
+│  ● Pre-Test Hook → Run tests (.ai/HOOKS.md §15.4)             │
+│  ● Pre-Commit Hook → Verify everything (.ai/HOOKS.md §15.3)   │
+│  ● Follow .cline/workflows/03-quality-gates.md                 │
+│  ● Browser Verification if UI changed                          │
+├──────────────────────────────────────────────────────────────┤
+│  STEP 5: COMPLETE                                              │
+│  ● Pre-Completion Hook → Final check (.ai/HOOKS.md §15.4)     │
+│  ● Update .ai/MEMORY.md                                        │
+│  ● Update .ai/DECISIONS.md if needed                           │
+│  ● Present result                                               │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -273,6 +293,7 @@ Add `BREAKING CHANGE:` in the footer for breaking changes.
 
 ## 📚 Reference Files (Quick Links)
 
+### Core AI System (.ai/)
 | File | Purpose |
 |------|---------|
 | [.ai/RULES.md](.ai/RULES.md) | Complete mandatory rules for ALL agents |
@@ -280,6 +301,19 @@ Add `BREAKING CHANGE:` in the footer for breaking changes.
 | [.ai/MEMORY.md](.ai/MEMORY.md) | Project memory & context (update after each task) |
 | [.ai/HOOKS.md](.ai/HOOKS.md) | Lifecycle hooks for quality gates |
 | [.ai/CHECKLIST.md](.ai/CHECKLIST.md) | All quality checklists in one place |
+
+### Cline System (.cline/)
+| File | Purpose |
+|------|---------|
+| [.cline/rules/01-mandatory-read-first.md](.cline/rules/01-mandatory-read-first.md) | Cline behavior rules (CLINE-R001 to R010) |
+| [.cline/workflows/01-research-before-code.md](.cline/workflows/01-research-before-code.md) | Research workflow (PONITAIL execution) |
+| [.cline/workflows/02-implementation.md](.cline/workflows/02-implementation.md) | Implementation workflow (code generation) |
+| [.cline/workflows/03-quality-gates.md](.cline/workflows/03-quality-gates.md) | Quality gates workflow (pre-commit/completion) |
+| [.cline/skills/01-react-best-practices.md](.cline/skills/01-react-best-practices.md) | React patterns & anti-patterns skill |
+
+### Project Config
+| File | Purpose |
+|------|---------|
 | [.oxlintrc.json](.oxlintrc.json) | Linter configuration |
 | [tsconfig.json](tsconfig.json) | TypeScript configuration (strict) |
 
@@ -292,13 +326,15 @@ Add `BREAKING CHANGE:` in the footer for breaking changes.
 > 1. **You are a Senior Software Engineer.** Act like one.
 > 2. **You enforce these rules.** Don't wait for a human to catch violations.
 > 3. **You write clean, maintainable code** following React best practices, DRY, and separation of concerns.
-> 4. **You research before coding** — PONITAIL is mandatory.
+> 4. **You research before coding** — PONITAIL is mandatory (see `.cline/workflows/01-research-before-code.md`).
 > 5. **You maintain project memory** — update `.ai/MEMORY.md` after every session.
 > 6. **You log decisions** — update `.ai/DECISIONS.md` for architecture choices.
-> 7. **You check quality** at every stage using hooks in `.ai/HOOKS.md`.
+> 7. **You check quality** at every stage using hooks in `.ai/HOOKS.md` and workflows in `.cline/workflows/`.
 > 8. **You verify in the browser** for UI changes.
 > 9. **You optimize performance** and review security.
 > 10. **You never ship technical debt.**
+> 11. **You follow Cline rules** from `.cline/rules/01-mandatory-read-first.md` (CLINE-R001 to R010).
+> 12. **You use Cline skills** from `.cline/skills/` for React patterns and best practices.
 
 ---
 
